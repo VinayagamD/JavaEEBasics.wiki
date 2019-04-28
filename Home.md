@@ -1,11 +1,11 @@
 ## This repository is used to learn about JEE Servlets and JSP
+
 ![J2EE](http://www.agiletec.in/images/portfolio/J2ee.jpg)<br>
 ![Servlet](http://www.i2gether.com/img/ourworks/servlets-logo.png) <br>
 ![JSP](https://www.javatpoint.com/images/jsp/jsp2.jpg) <br>
 ![Tomcat](https://1.bp.blogspot.com/-B2viYmDRXhk/W1cPJPUMr1I/AAAAAAAAxoc/93Eg0eotr8MFBFhIfkqhB1yx0DZ4pvDuwCLcBGAs/s728-e100/apache-tomcat-server-software-download-min.png)<br>
 ![Eclipse](https://www.eclipse.org/artwork/images/v2/eclipse-mp-built-800x274.png)<br>
 ![Maven](https://i.pinimg.com/originals/cf/cb/07/cfcb073f7a75e78e66d8c650554863c3.png)
-
 <hr>
 
 ### Environment
@@ -181,6 +181,58 @@
 		            }
 	            }
             ```
+    * Logout Using Session
+        
+        * Setting the session is servlet
+        
+        ```Java
+            @Override
+	        protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		        String userName = request.getParameter("username");
+		        String password = request.getParameter("password");
+		        if(userName.equals("vinay") && password.equals("drago")) {
+			        // Invalidating Any Session
+			        request.getSession().invalidate();
+			        HttpSession newSession = request.getSession(true);
+			        newSession.setMaxInactiveInterval(300);
+			        newSession.setAttribute("username", userName);
+			        response.sendRedirect("memberArea.jsp");
+		        }else {
+			        response.sendRedirect("login.jsp");
+		        }
+	        }
+        ```
+        
+        * Accessing session via jsp
+        
+        ```JSP
+            <%
+	            String username = null,sessionId = null;
+	            if(request.getSession().getAttribute("username") == null){
+		            response.sendRedirect("login.jsp");
+	            }else{
+		            username = request.getSession().getAttribute("username").toString();
+		            sessionId = request.getSession().getId();
+	            }
+            %>
+        ```
+        
+        * Removing session via servlet
+        ```Java
+            @Override
+	        protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		        String action = request.getParameter("action");
+		        switch (action) {
+		            case "destroy":
+			            request.getSession().invalidate();
+			            response.sendRedirect("login.jsp");
+			        break;
+
+		            default:
+			        break;
+		        }
+	        }
+        ```
 
 ### Below List of Topic Covered
 
@@ -225,7 +277,7 @@
   * WebForms
   * Session Management
     * Session
-    * Read And Write Cookie
+    * Cookie
         * Write Cookie in Servlet
             ```Java
                 Cookie cUserName = new Cookie("username", userName);
@@ -245,3 +297,16 @@
 	            }
             ```
         * Logout Using Cookie
+    * Logout Using Session
+        * Setting the session is servlet
+        * Accessing session via jsp
+        * Removing session via servlet
+    * Organinsing
+        * Remove web.xml
+        * Set the project facet dynamic web module to version > 3.0
+        * Managing URL with servlet properly
+    * Handling Session Without Cookies
+        ```Java
+            String encode =response.encodeURL(request.getContextPath());
+        ```
+    
